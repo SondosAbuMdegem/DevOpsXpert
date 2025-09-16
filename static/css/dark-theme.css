@@ -1,0 +1,218 @@
+/* General Styles */
+body {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #0d0d0d;
+  color: #f0f0f0;
+}
+
+a {
+  text-decoration: none;
+  color: #00ffc6;
+}
+
+a:hover {
+  color: #00e6b8;
+}
+
+/* ✅ Navbar: light style restored */
+.navbar {
+  background-color: #007bff;
+  border-bottom: 3px solid #0056b3;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white !important;
+  letter-spacing: 1px;
+}
+
+.navbar-nav .nav-item .nav-link {
+  color: white !important;
+  font-size: 1.1rem;
+  margin-right: 20px;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+  color: #0056b3 !important;
+}
+
+.navbar-toggler {
+  border-color: #fff;
+}
+
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+.navbar-nav .nav-item .nav-link.active {
+  color: #ffd700 !important;
+  font-weight: bold;
+  border-bottom: 2px solid #ffd700;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+              url('https://images.unsplash.com/photo-1555066931-4365d14bab8c') no-repeat center center/cover;
+  height: 100vh;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
+.hero .btn {
+  font-size: 1.1rem;
+  padding: 12px 25px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  border: none;
+}
+
+.hero .btn:hover {
+  background-color: #0056b3;
+}
+
+/* Features Section */
+.features {
+  background-color: #121212;
+  padding: 60px 0;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #00ffc6;
+}
+
+.features .col-md-4 {
+  margin-bottom: 30px;
+}
+
+.features .bg-white {
+  background-color: #1e1e1e !important;
+  color: #f0f0f0;
+  padding: 30px;
+  border-radius: 10px;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.features .bg-white:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+}
+
+.features .fa-3x {
+  color: #00ffc6;
+  margin-bottom: 20px;
+}
+
+.features h5 {
+  font-size: 1.5rem;
+}
+
+.features p {
+  font-size: 1.1rem;
+  color: #bbb;
+}
+
+/* About Section */
+.about {
+  background-color: #181818;
+  padding: 60px 0;
+}
+
+.about img {
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.about h2,
+.about h3 {
+  color: #00ffc6;
+}
+
+.about p,
+.about ul li {
+  color: #ccc;
+  font-size: 1.1rem;
+}
+
+.about ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .btn {
+  background-color: #00ffc6;
+  color: #000;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.about .btn:hover {
+  background-color: #00e6b8;
+}
+
+/* Footer */
+footer {
+  background-color: #101010;
+  color: #ccc;
+  padding: 20px 0;
+}
+
+footer p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+footer .fab {
+  font-size: 1.5rem;
+  margin-right: 20px;
+  color: #00ffc6;
+  transition: 0.3s ease;
+}
+
+footer .fab:hover {
+  color: #00e6b8;
+}
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .features h2 {
+    font-size: 1.6rem;
+  }
+
+  .about h2 {
+    font-size: 2rem;
+  }
+
+  .about h3 {
+    font-size: 1.5rem;
+  }
+}

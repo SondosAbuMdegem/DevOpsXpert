@@ -1,0 +1,81 @@
+{% extends 'base_student.html' %}
+
+{% block content %}
+  <style>
+    html, body {
+      height: 90%;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    .content-wrapper {
+      min-height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      color: #6f42c1; /* deep purple */
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #f9f9f9;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #e6e0f8;
+      color: #6f42c1;
+    }
+
+    a {
+      color: #6f42c1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .no-quizzes {
+      color: #999;
+      font-style: italic;
+    }
+  </style>
+
+  <div class="content-wrapper">
+    <h2>Available Quizzes</h2>
+
+    {% if units %}
+      <table>
+        <thead>
+          <tr>
+            <th>Unit Title</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for unit in units %}
+            <tr>
+              <td>{{ unit.title }}</td>
+              <td><a href="{% url 'student-quiz' unit.id %}">Take Quiz</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-quizzes">No quizzes available.</p>
+    {% endif %}
+  </div>
+{% endblock %}

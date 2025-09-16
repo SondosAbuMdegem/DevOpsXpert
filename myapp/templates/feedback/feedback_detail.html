@@ -1,0 +1,88 @@
+{% extends "base_instructor.html" %}
+{% block content %}
+<style>
+  body {
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  .feedback-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+
+  .feedback-card {
+    background-color: #ffffff;
+    color: #212529;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    max-width: 800px;
+    width: 100%;
+    border: 1px solid #dee2e6;
+  }
+
+  .feedback-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1rem;
+    color: #6f42c1;
+  }
+
+  .feedback-meta {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #6c757d;
+  }
+
+  .feedback-content {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #343a40;
+  }
+
+  .back-btn {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .back-btn a {
+    background-color: #6f42c1;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+
+  .back-btn a:hover {
+    background-color: #5a32a3;
+  }
+</style>
+
+<div class="feedback-container">
+  <div class="feedback-card">
+    <h2>{{ feedback.title }}</h2>
+    <div class="feedback-meta">
+      <p><strong>Submitted by:</strong> {{ feedback.student }}</p>
+      <p><strong>Date:</strong> {{ feedback.created_at|date:"Y-m-d H:i" }}</p>
+    </div>
+    <div class="feedback-content">
+      {{ feedback.content }}
+    </div>
+    <div class="back-btn">
+      <a href="{% url 'all_feedbacks' %}">← Back to All Feedbacks</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

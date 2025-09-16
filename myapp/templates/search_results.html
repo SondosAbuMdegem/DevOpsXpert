@@ -1,0 +1,25 @@
+{% extends "base_instructor.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <h3>Search Results for "{{ query }}"</h3>
+  <hr>
+  {% if courses %}
+    <div class="row">
+      {% for course in courses %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="card-text">{{ course.description|truncatechars:100 }}</p>
+              <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-sm">View Course</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No matching courses found.</p>
+  {% endif %}
+</div>
+{% endblock %}

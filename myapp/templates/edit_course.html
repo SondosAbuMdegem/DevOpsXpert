@@ -1,0 +1,63 @@
+{% extends 'base_instructor.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+      <div class="card shadow border-0">
+        <div class="card-header text-white text-center" style="background-color: #6C5CE7;">
+          <h4 class="mb-0">Edit Course</h4>
+        </div>
+
+        <div class="card-body bg-white text-dark px-4 py-5">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <fieldset class="border p-4 rounded mb-4">
+              <legend class="w-auto px-3" style="color: #6C5CE7;">Course Info</legend>
+
+              <div class="mb-3">
+                <label for="id_title" class="form-label">Title</label>
+                {{ form.title|add_class:"form-control" }}
+              </div>
+
+              <div class="mb-3">
+                <label for="id_description" class="form-label">Description</label>
+                {{ form.description|add_class:"form-control form-control-sm" }}
+                <style>
+                  textarea[name="description"] {
+                    max-width: 500px !important;
+                    height: 100px !important;
+                    resize: vertical;
+                  }
+                </style>
+              </div>
+
+              <div class="mb-3">
+                <label for="id_course_type" class="form-label">Course Type</label>
+                {{ form.course_type|add_class:"form-control" }}
+              </div>
+
+              <div class="mb-3">
+                <label for="id_estimated_time" class="form-label">Estimated Time</label>
+                {{ form.estimated_time|add_class:"form-control" }}
+              </div>
+
+              <div class="mb-4">
+                <label for="id_image" class="form-label">Course Image</label>
+                {{ form.image|add_class:"form-control" }}
+              </div>
+            </fieldset>
+
+            <div class="d-flex justify-content-between">
+              <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-secondary px-4">Cancel</a>
+              <button type="submit" class="btn text-white px-4" style="background-color: #6C5CE7;">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

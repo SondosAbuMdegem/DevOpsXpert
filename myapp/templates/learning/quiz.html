@@ -1,0 +1,222 @@
+{% extends 'base_student.html' %}
+{% load static %}
+
+{% block title %}Interactive Quiz{% endblock %}
+
+{% block content %}
+  <style>
+    body {
+      background-color: #f3f0fa; /* Just sets background, doesn't override base font */
+    }
+    .quiz-card {
+      max-width: 600px;
+      margin: 60px auto;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+    .quiz-title { color: #6f42c1; }
+    .btn-primary {
+      background-color: #6f42c1;
+      border-color: #6f42c1;
+    }
+    .btn-primary:hover {
+      background-color: #5a379e;
+      border-color: #5a379e;
+    }
+    .progress-bar.bg-success { background-color: #6f42c1 !important; }
+    .alert-success {
+      background-color: #e6dcf7;
+      color: #2b0b5c;
+      border: none;
+    }
+    .alert-danger {
+      background-color: #fde8f0;
+      color: #740b32;
+      border: none;
+    }
+  </style>
+
+  <!-- React App Mount Point -->
+  <div id="quiz-root"></div>
+
+  <!-- React and Babel -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <!-- Pass data from Django to React -->
+  <script>
+    window.UNIT_ID = {{ unit_id }};
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    window.CSRF_TOKEN = getCookie('csrftoken');
+  </script>
+
+  {% verbatim %}
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const InteractiveQuiz = () => {
+      const [steps, setSteps] = useState([]);
+      const [index, setIndex] = useState(0);
+      const [answer, setAnswer] = useState('');
+      const [feedback, setFeedback] = useState(null);
+      const [correctCount, setCorrectCount] = useState(0);
+      const [attempts, setAttempts] = useState(0);
+      const [answeredIndices, setAnsweredIndices] = useState(new Set());
+      const [quizComplete, setQuizComplete] = useState(false);
+      const unitId = window.UNIT_ID;
+
+      useEffect(() => {
+        fetch(`/api/learning-unit/${unitId}/steps/`)
+          .then(res => res.json())
+          .then(data => setSteps(data));
+      }, []);
+
+      const goToNext = () => {
+        if (index < steps.length - 1) {
+          setIndex(i => i + 1);
+          setFeedback(null);
+          setAnswer('');
+          setAttempts(0);
+        } else {
+          setQuizComplete(true);
+        }
+      };
+
+      const handleSubmit = () => {
+        const currentStep = steps[index];
+
+        fetch('/api/submit-answer/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.CSRF_TOKEN
+          },
+          body: JSON.stringify({
+            step_id: currentStep.id,
+            answer: answer.trim()
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          setFeedback(data);
+
+          if (data.is_correct) {
+            if (!answeredIndices.has(index)) {
+              const updatedSet = new Set(answeredIndices);
+              updatedSet.add(index);
+              setAnsweredIndices(updatedSet);
+              setCorrectCount(prev => prev + 1);
+            }
+            setTimeout(goToNext, 1000);
+          } else {
+            if (attempts === 0) {
+              setAttempts(1);
+            } else {
+              setTimeout(goToNext, 1500);
+            }
+          }
+        });
+      };
+
+      const restartQuiz = () => {
+        setIndex(0);
+        setAnswer('');
+        setFeedback(null);
+        setCorrectCount(0);
+        setAttempts(0);
+        setAnsweredIndices(new Set());
+        setQuizComplete(false);
+      };
+
+      if (steps.length === 0) return <p className="text-center mt-5">Loading quiz...</p>;
+
+      if (quizComplete) {
+        return (
+          <div className="quiz-card text-center">
+            <h3 className="quiz-title mb-4">🎉 Quiz Completed!</h3>
+            <p className="fs-5">You got <strong>{correctCount}</strong> out of <strong>{steps.length}</strong> correct.</p>
+            <p className="text-muted">Great job! Want to try again?</p>
+            <button className="btn btn-primary mt-3" onClick={restartQuiz}>🔁 Restart Quiz</button>
+          </div>
+        );
+      }
+
+      const step = steps[index];
+
+      return (
+        <div className="quiz-card">
+          <h4 className="quiz-title mb-3">Step {index + 1} of {steps.length}</h4>
+          <div className="progress mb-3" style={{ height: '8px' }}>
+            <div className="progress-bar bg-success" role="progressbar" style={{ width: `${((index + 1) / steps.length) * 100}%` }}></div>
+          </div>
+          <p className="text-muted mb-4">✅ Correct: {correctCount} / {steps.length}</p>
+
+          <h5 className="mb-3">{step.content}</h5>
+
+          {['MCQ', 'TRUE_FALSE'].includes(step.step_type) ? (
+            Object.entries(step.options || {}).map(([key, val]) => (
+              <div key={key} className="form-check mb-2">
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  name="answer"
+                  value={val}
+                  checked={answer === val}
+                  onChange={(e) => setAnswer(e.target.value)}
+                />
+                <label className="form-check-label">{val}</label>
+              </div>
+            ))
+          ) : (
+            <div className="mb-3">
+              <textarea
+                className="form-control"
+                rows="3"
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+              />
+            </div>
+          )}
+
+          <button className="btn btn-primary mt-3 w-100" onClick={handleSubmit}>Submit</button>
+
+          {feedback && (
+            <div className={`alert ${feedback.is_correct ? 'alert-success' : 'alert-danger'} mt-4`}>
+              <strong>{feedback.is_correct ? '✅ Correct!' : '❌ Incorrect!'}</strong>
+              {!feedback.is_correct && feedback.hint && (
+                <div className="mt-2">
+                  <small><strong>Hint:</strong> {feedback.hint}</small>
+                </div>
+              )}
+              {!feedback.is_correct && attempts === 0 && (
+                <div className="mt-2 text-info"><small>❗ Try again</small></div>
+              )}
+              {!feedback.is_correct && attempts === 1 && (
+                <div className="mt-2 text-warning"><small>🚫 No more attempts. Moving on...</small></div>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    ReactDOM.render(<InteractiveQuiz />, document.getElementById('quiz-root'));
+  </script>
+  {% endverbatim %}
+{% endblock %}

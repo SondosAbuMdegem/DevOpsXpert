@@ -1,0 +1,41 @@
+{% extends "base_instructor.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Add New Learning Unit{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow border-0">
+        <div class="card-body p-5 text-center">
+          <h2 class="mb-4" style="color: #7B61FF;"> Add New Learning Unit</h2>
+
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3 text-start">
+                <label class="form-label" style="color: #7B61FF;">{{ field.label }}</label>
+                {{ field|add_class:"form-control rounded-4 border-1 shadow-sm" }}
+                {% if field.errors %}
+                  <div class="text-danger small">{{ field.errors|striptags }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="submit" class="btn px-4 py-2" style="background-color: #7B61FF; color: white;">
+                <i class="fas fa-plus-circle me-1"></i> Add Unit
+              </button>
+              <a href="{% url 'view_units' %}" class="btn btn-outline-secondary px-4 py-2">
+                <i class="fas fa-arrow-left me-1"></i> Back
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

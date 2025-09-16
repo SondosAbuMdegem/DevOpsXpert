@@ -1,0 +1,50 @@
+{% extends 'base_student.html' %}
+{% load static %}
+
+{% block title %}My Learning Progress{% endblock %}
+
+{% block content %}
+  <style>
+    body {
+      background-color: #f3f0fa;
+    }
+    .card {
+      max-width: 600px;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      background: #fff;
+      padding: 25px;
+    }
+    .progress-bar {
+      background-color: #6f42c1;
+    }
+    .card h5 {
+      color: #6f42c1;
+      font-weight: bold;
+    }
+    .progress-container {
+      margin-top: 10px;
+    }
+  </style>
+
+  <div class="container mt-5">
+    <h3 class="text-center text-primary mb-4">📈 Self-Learning Progress</h3>
+
+    {% if progress_data %}
+      {% for item in progress_data %}
+        <div class="card">
+          <h5 class="text-center">{{ item.title }}</h5>
+          <p class="text-center"><strong>Completed:</strong> {{ item.correct }} / {{ item.total }}</p>
+          <div class="progress progress-container" style="height: 24px;">
+            <div class="progress-bar" style="width: {{ item.percent }}%;">
+              {{ item.percent }}%
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center">No progress yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

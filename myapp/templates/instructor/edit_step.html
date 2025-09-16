@@ -1,0 +1,117 @@
+{% extends "base_instructor.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Edit Step{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .main-container {
+    max-width: 600px;
+    margin: 60px auto;
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 35px 40px;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.3);
+    border: 1px solid #eee;
+  }
+
+  .main-container h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #6C5CE7;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .alert {
+    background-color: #fdf0f0;
+    border: 1px solid #ffb3b3;
+    color: #cc0000;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 25px;
+  }
+
+  form label {
+    color: #333;
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  form input,
+  form select,
+  form textarea {
+    width: 100%;
+    background-color: #fff !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  form textarea {
+  height: 70px !important; /* بدل 300px أو الحجم الكبير الحالي */
+  resize: vertical; /* يسمح فقط بتكبير عمودي يدوي إذا احتجتِ */
+}
+
+  .btn-success {
+    background-color: #6C5CE7;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #6C5CE7;
+    color: #6C5CE7;
+  }
+
+  .btn i {
+    margin-right: 6px;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<div class="main-container">
+  <h2>✏️ Edit Step in <strong>{{ step.unit.title }}</strong></h2>
+
+  {% if form.errors %}
+    <div class="alert">
+      {{ form.errors }}
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="mt-4 text-end">
+      <button type="submit" class="btn btn-success">
+        <i class="fas fa-save"></i> Save Changes
+      </button>
+      <a href="{% url 'edit_unit' step.unit.id %}" class="btn btn-secondary ms-2">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

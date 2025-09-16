@@ -1,0 +1,201 @@
+{% load static %}
+{% block content %}
+<!-- Bootstrap & Font Awesome -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- ✅ Google Font: Open Sans to match Student/Instructor -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .navbar .navbar-brand,
+  .navbar .nav-link {
+    color: #6C5CE7 !important;
+    font-weight: 600;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .form-area {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #6C5CE7;
+  }
+
+  .input-field {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .input-field input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: #f0f4ff;
+    transition: border-color 0.3s ease-in-out;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .input-field input:focus {
+    border-color: #6C5CE7;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+  }
+
+  .input-field label {
+    margin-top: 6px;
+    display: block;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .input-field i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 14px;
+  }
+
+  .btn-login {
+    background-color: #6C5CE7;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .btn-login:hover {
+    background-color: #5844d5;
+  }
+
+  .forgot-password {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .forgot-password a {
+    font-size: 14px;
+    color: #6C5CE7;
+    text-decoration: none;
+  }
+
+  .forgot-password a:hover {
+    text-decoration: underline;
+  }
+
+  .text-danger.small {
+    font-size: 12px;
+    color: #d9534f;
+    margin-top: 4px;
+  }
+</style>
+
+<!-- ✅ Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">DevOpsXpert</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item">
+  <a class="nav-link" href="{% url 'main_homepage' %}">
+    <i class="fas fa-home me-1"></i> Home
+  </a>
+</li>
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-sign-in-alt me-1"></i> Login
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+            <li><a class="dropdown-item" href="{% url 'student_login' %}"><i class="fas fa-user-graduate me-2 text-primary"></i> Student Login</a></li>
+            <li><a class="dropdown-item" href="{% url 'instructor_login' %}"><i class="fas fa-chalkboard-teacher me-2 text-success"></i> Instructor Login</a></li>
+            <li><a class="dropdown-item" href="{% url 'admin_login' %}"><i class="fas fa-tools me-2 text-danger"></i> Admin Login</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'student_signup' %}">
+            <i class="fas fa-user-plus me-1"></i> Sign Up
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ Admin Login Form -->
+<div class="login-wrapper">
+  <div class="form-area">
+    <h2>Admin Login</h2>
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="input-field">
+        <i class="fas fa-envelope"></i>
+        {{ form.username }}
+        <label>Email</label>
+        {% if form.username.errors %}
+          <div class="text-danger small">{{ form.username.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <div class="input-field">
+        <i class="fas fa-lock"></i>
+        {{ form.password }}
+        <label>Password</label>
+        {% if form.password.errors %}
+          <div class="text-danger small">{{ form.password.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="forgot-password">
+      <a href="{% url 'reset_password' %}">Forgot Password?</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

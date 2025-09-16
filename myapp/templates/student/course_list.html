@@ -1,0 +1,26 @@
+{% extends 'base_student.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-white mb-4">Explore Available Courses</h2>
+  <div class="row">
+    {% for course in courses %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ course.title }}</h5>
+            <p class="card-text text-muted">
+              <strong>Type:</strong> {{ course.course_type }}<br>
+              <strong>Duration:</strong> {{ course.estimated_time }}
+            </p>
+            <p>{{ course.description|truncatewords:25 }}</p>
+            <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-white">No courses available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

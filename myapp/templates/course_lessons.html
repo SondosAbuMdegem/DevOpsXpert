@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2>{{ course.title }} - Lessons</h2>
+  <hr>
+
+  {% if modules %}
+    <ul class="list-group mb-4">
+      {% for module in modules %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ module.title }}
+          <span>
+<a href="{% url 'edit_lesson' module.id %}?next={% url 'course_detail' course.id %}" class="btn btn-warning btn-sm">Edit</a>
+<a href="{% url 'delete_lesson' module.id %}?next={% url 'course_detail' course.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No lessons yet. Click below to add one.</p>
+  {% endif %}
+
+  <a href="{% url 'add_lesson' %}?course_id={{ course.id }}" class="btn btn-primary">+ Add Lesson</a>
+</div>
+{% endblock %}

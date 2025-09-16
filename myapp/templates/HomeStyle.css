@@ -1,0 +1,263 @@
+/* General Styles */
+
+body {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Navbar Styles */
+.navbar {
+  background-color: #007bff;
+  border-bottom: 3px solid #0056b3;
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white !important;
+  letter-spacing: 1px;
+}
+
+
+.navbar-brand:hover {
+  color: #007bff !important;
+}
+
+.navbar-nav .nav-item .nav-link {
+  color: white !important;
+  font-size: 1.1rem;
+  margin-right: 20px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+  color: #007bff !important;
+
+}
+
+.navbar-toggler {
+  border-color: #007bff;
+}
+
+.navbar-toggler-icon {
+  background-color: #007bff;
+}
+
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+.navbar-nav .nav-item .nav-link.active {
+  color: #007bff !important;
+  font-weight: bold;
+}
+
+/* Navbar Links active state */
+.navbar-nav .nav-item .nav-link:focus, .navbar-nav .nav-item .nav-link.active {
+  border-bottom: 2px solid #007bff;
+}
+
+@media (max-width: 768px) {
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .navbar-nav .nav-item {
+    margin-bottom: 10px;
+  }
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c') no-repeat center center/cover;
+  height: 100vh;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
+.hero .btn {
+  font-size: 1.1rem;
+  padding: 12px 25px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.hero .btn:hover {
+  background-color: #0056b3;
+}
+
+/* Features Section */
+.features {
+  background-color: #007bff;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.features .col-md-4 {
+  margin-bottom: 30px;
+}
+
+.features .bg-white {
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.features .bg-white:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.features .fa-3x {
+  color: #007bff; /
+  margin-bottom: 20px;
+}
+
+.features h5 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.features p {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* About Section */
+.about {
+  background-color: #ffffff;
+}
+
+.about img {
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.about h3 {
+  font-size: 1.8rem;
+  margin-top: 30px;
+  color: #333;
+}
+
+.about p {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.about ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.about ul li {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.about .btn {
+  font-size: 1.1rem;
+  padding: 12px 25px;
+  background-color: #6C5CE7;
+  color: white;
+  border-radius: 5px;
+  border: none;
+}
+
+.about .btn:hover {
+  background-color: #6C5CE7;
+}
+
+/* Footer */
+footer {
+  background-color: #333;
+  color: white;
+}
+
+footer p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+footer .fab {
+  font-size: 1.5rem;
+  margin-right: 20px;
+  color: #6C5CE7;
+  transition: color 0.3s ease;
+}
+
+footer .fab:hover {
+  color: #6C5CE7;
+}
+
+footer .text-white {
+  color: white !important;
+}
+
+footer .me-3 {
+  margin-right: 15px;
+}
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .features h2 {
+    font-size: 1.6rem;
+  }
+
+  .features .col-md-4 {
+    margin-bottom: 20px;
+  }
+
+  .about h2 {
+    font-size: 2rem;
+  }
+
+  .about h3 {
+    font-size: 1.5rem;
+  }
+
+}
+

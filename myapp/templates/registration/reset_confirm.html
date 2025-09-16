@@ -1,0 +1,160 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Set New Password</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fff;
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-control {
+      height: 45px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .btn-reset {
+      background-color: #A29BFE;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 55px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .btn-reset:hover {
+      background-color: #5947d4;
+    }
+
+    h2 {
+      color: #6C5CE7;
+      font-weight: 600;
+    }
+
+    .login-container {
+      padding-top: 80px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .message {
+      margin-bottom: 20px;
+    }
+
+    .navbar {
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .navbar .navbar-brand,
+    .navbar .nav-link {
+      color: #6C5CE7 !important;
+      font-weight: 600;
+    }
+
+    .btn-outline-light {
+      color: #6C5CE7;
+      border-color: #6C5CE7;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #6C5CE7;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">DevOpsXpert</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle btn btn-outline-light mx-2" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-sign-in-alt me-1"></i> Login
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'student_login' %}">Student Login</a></li>
+            <li><a class="dropdown-item" href="{% url 'instructor_login' %}">Instructor Login</a></li>
+            <li><a class="dropdown-item" href="{% url 'admin_login' %}">Admin Login</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-outline-light ms-1" href="{% url 'student_signup' %}">
+            <i class="fas fa-user-plus me-1"></i> Sign Up
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ SET NEW PASSWORD FORM -->
+<div class="login-container">
+  <form method="post">
+    {% csrf_token %}
+    <h2 class="text-center mb-4">Set New Password</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} message">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fas fa-lock text-muted"></i>
+        </span>
+       {{ form.new_password1|add_class:"form-control border-start-0" | attr:"placeholder:New password" }}
+
+      </div>
+      {% if form.new_password1.errors %}
+        <div class="text-danger small">{{ form.new_password1.errors.0 }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-3">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fas fa-lock text-muted"></i>
+        </span>
+        {{ form.new_password2|add_class:"form-control border-start-0" | attr:"placeholder:Confirm password" }}
+
+      </div>
+      {% if form.new_password2.errors %}
+        <div class="text-danger small">{{ form.new_password2.errors.0 }}</div>
+      {% endif %}
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-reset">Change Password</button>
+    </div>
+  </form>
+</div>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

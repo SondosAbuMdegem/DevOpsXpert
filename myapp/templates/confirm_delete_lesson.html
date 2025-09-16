@@ -1,0 +1,35 @@
+{% extends "base_instructor.html" %}
+{% block title %}Delete Lesson{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow border-0">
+        <div class="card-header bg-danger text-white text-center">
+          <h4 class="mb-0">⚠️ Confirm Deletion</h4>
+        </div>
+        <div class="card-body text-center">
+          <p class="mb-4">
+            Are you sure you want to delete the lesson:
+            <strong>{{ lesson.title }}</strong>?
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="d-flex justify-content-center gap-3">
+              <button type="submit" class="btn btn-danger">
+                  Delete
+              </button>
+              <a href="{{ next }}" class="btn btn-secondary">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base_student.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow p-4">
+
+    <h4>Theory Content</h4>
+    <div style="white-space: pre-wrap;">
+      {{ lesson.theory_content|safe }}
+    </div>
+
+    {% if lesson.learning_unit %}
+      <h5>Interactive Content</h5>
+      <a href="{% url 'quiz-list' %}" class="btn btn-primary btn-sm">
+  Go to Quiz List
+</a>
+
+    {% else %}
+      <span class="text-muted">No interactive content</span>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

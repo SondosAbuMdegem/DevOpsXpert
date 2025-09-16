@@ -1,0 +1,40 @@
+{% extends 'base_student.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="text-center mb-5" style="color: #6C5CE7; font-weight: 700;">Explore Courses</h2>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for course in courses %}
+      <div class="col">
+        <div class="card h-100 shadow border-0 rounded-4">
+          {% if course.image %}
+            <img src="{{ course.image.url }}" class="card-img-top rounded-top-4" alt="{{ course.title }}"
+                 style="height: 180px; object-fit: cover;">
+          {% else %}
+            <img src="{% static 'images/course-default.png' %}" class="card-img-top rounded-top-4" alt="Default"
+                 style="height: 180px; object-fit: cover;">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title" style="font-weight: 600;">{{ course.title }}</h5>
+            <p class="card-text text-muted small mb-2">
+              <strong>Type:</strong> {{ course.course_type }}<br>
+              <strong>Duration:</strong> {{ course.estimated_time }}
+            </p>
+            <p class="card-text">{{ course.description|truncatewords:20 }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-0 text-center mb-3">
+            <a href="{% url 'course_detail_student' course.id %}" class="btn text-white px-4"
+               style="background-color: #6C5CE7;">View Course</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <p class="text-muted text-center">No courses available at the moment.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+
+<style>
+  body {
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  .full-screen-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .table-panel {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dee2e6;
+  }
+
+  .feedback-table td {
+    vertical-align: middle;
+  }
+
+  .feedback-table tr:hover {
+    background-color: #f1f1f1 !important;
+    cursor: pointer;
+  }
+
+  .feedback-title:hover {
+    text-decoration: underline;
+    color: #6f42c1;
+  }
+
+  .table th {
+    color: #6f42c1;
+    font-weight: 600;
+  }
+
+  .table td {
+    color: #343a40;
+  }
+
+  .btn-outline-danger.btn-sm {
+    border-color: #dc3545;
+    color: #dc3545;
+  }
+
+  .btn-outline-danger.btn-sm:hover {
+    background-color: #dc3545;
+    color: #fff;
+  }
+
+  .table thead {
+    background-color: #e9ecef;
+  }
+
+  h2 {
+    color: #6f42c1;
+  }
+</style>
+
+<div class="container-fluid full-screen-container">
+  <div class="table-panel">
+    <h2 class="mb-4 text-center">All Feedbacks (Admin View)</h2>
+
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered feedback-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Student</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for feedback in feedbacks %}
+          <tr>
+            <td onclick="window.location.href='{% url 'Admin_feedback_details' feedback.id %}'">
+              <span class="feedback-title">{{ feedback.title }}</span>
+            </td>
+            <td>{{ feedback.student }}</td>
+            <td>{{ feedback.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+              <a href="{% url 'delete_feedback' feedback.id %}" class="btn btn-outline-danger btn-sm"
+                 onclick="return confirm('Are you sure you want to delete this feedback?');">
+                 Delete
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-muted">No feedback available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

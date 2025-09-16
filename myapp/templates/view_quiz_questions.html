@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Quiz Questions for: {{ module.title }}</h2>
+<a href="{% url 'add_quiz_question' module.id %}" class="btn btn-primary mb-3">+ Add Question</a>
+<ul class="list-group">
+    {% for question in questions %}
+    <li class="list-group-item">
+        <strong>Q:</strong> {{ question.question_text }}<br>
+        A) {{ question.option_a }}<br>
+        B) {{ question.option_b }}<br>
+        C) {{ question.option_c }}<br>
+        <strong>Correct:</strong> {{ question.correct_option }}
+        <a href="{% url 'delete_quiz_question' question.id %}" class="btn btn-sm btn-danger float-end">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

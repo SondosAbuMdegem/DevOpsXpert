@@ -1,0 +1,139 @@
+{% extends "base_instructor.html" %}
+{% load static %}
+
+{% block title %}Steps for {{ unit.title }}{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .steps-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+  }
+
+  .unit-header {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6C5CE7;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+  }
+
+  .step-card {
+    background-color: #f7f5ff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e1dfff;
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.15);
+    transition: transform 0.2s ease;
+  }
+
+  .step-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .step-header {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #6C5CE7;
+    margin-bottom: 12px;
+  }
+
+  .step-meta {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 10px;
+  }
+
+  .step-content,
+  .step-answer,
+  .step-hint {
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .step-options {
+    list-style: disc;
+    padding-left: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .step-options li {
+    color: #333;
+  }
+
+  .back-btn {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .back-btn .btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    background-color: #6C5CE7;
+    color: #fff;
+    border: none;
+  }
+
+  .back-btn .btn:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<div class="steps-container">
+  <div class="unit-header">Steps for: {{ unit.title }}</div>
+
+  {% if steps %}
+    <div class="step-grid">
+      {% for step in steps %}
+        <div class="step-card">
+          <div class="step-header">{{ step.get_step_type_display }}</div>
+          <div class="step-meta">Order: {{ step.order }}</div>
+
+          <div class="step-content"><strong> Content:</strong><br> {{ step.content|linebreaks }}</div>
+
+          {% if step.options %}
+            <div class="step-options">
+              <strong>Options:</strong>
+              <ul>
+                {% for key, value in step.options.items %}
+                  <li><strong>{{ key }}</strong>: {{ value }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if step.correct_answer %}
+            <div class="step-answer"><strong> Answer:</strong> {{ step.correct_answer }}</div>
+          {% endif %}
+
+          {% if step.hint %}
+            <div class="step-hint"><strong>Hint:</strong> {{ step.hint }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+     <p class="text-center" style="color:#6C5CE7;">No steps yet in this unit.</p>
+  {% endif %}
+
+  <div class="back-btn">
+    <a href="{% url 'view_units' %}" class="btn">
+      <i class="fas fa-arrow-left"></i> Back to Units
+    </a>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Admin - DevOpsXpert{% endblock %}</title>
+
+  <!-- Bootstrap + Custom CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{% static 'HomeStyle.css' %}" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    .navbar {
+      background-color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #6f42c1 !important;
+      font-weight: 500;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: #5a32a3 !important;
+    }
+
+    .navbar-toggler {
+      border-color: #6f42c1;
+    }
+
+    .dropdown-menu {
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+    }
+
+    .dropdown-item {
+      color: #6f42c1;
+    }
+
+    .dropdown-item:hover {
+      background-color: #f0eaff;
+      color: #5a32a3;
+    }
+
+    footer {
+      background-color: #ffffff;
+      color: #6f42c1;
+      border-top: 1px solid #dee2e6;
+    }
+
+    footer a {
+      color: #6f42c1;
+    }
+
+    footer a:hover {
+      color: #5a32a3;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🌐 Shared Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">DevOpsXpert - Admin</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/admin-panel/home/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-panel/students/">Student Management</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-panel/instructors/">Instructors Management</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-panel/feedbacks/">Feedback Management</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle btn btn-outline-primary mx-2" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-sign-in-alt me-1"></i> Logout
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+            <li>
+              <a class="dropdown-item" href="{% url 'admin_logout' %}">
+                <i class="fas fa-sign-out-alt me-2 text-danger"></i> Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🧱 Content Block -->
+<main>
+  {% block content %}
+  {% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="py-4 mt-5">
+  <div class="container text-center">
+    <p class="mb-2">&copy; 2025 Azure DevOps Learn. All rights reserved.</p>
+    <div>
+      <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="me-3"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const links = document.querySelectorAll('.navbar-nav .nav-link');
+
+    links.forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          const targetId = href.substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - document.querySelector('.navbar').offsetHeight,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends "base_instructor.html" %}
+{% load static %}
+
+{% block title %}Instructor Dashboard - DevOpsXpert{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section text-white d-flex align-items-center"
+         style="
+           position: relative;
+           background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                       url('{% static 'images/backg2.jpg' %}') no-repeat center center;
+           background-size: cover;
+           height: 100vh;
+           width: 100vw;
+           margin: 0;
+           padding: 0;
+           overflow: hidden;">
+
+  <div class="container text-start ps-5">
+    <h1 class="display-4 fw-bold">Welcome, {{ user.first_name }}</h1>
+    <p class="lead mt-3 mb-4">Manage your courses, students, and content here.</p>
+  </div>
+</section>
+
+
+<!-- Courses Section -->
+<section class="courses py-5" id="courses" style="background-color: #f8f9fa;">
+  <div class="container-fluid ps-5">
+    <h2 class="mb-4 text-start" style="color: #6C5CE7;">Your Courses</h2>
+    <a href="{% url 'create_course' %}" class="btn mb-4" style="background-color: #6C5CE7; color: white;">+ Create Course</a>
+    <div class="row">
+      {% for course in courses %}
+        <div class="col-md-4 mb-4">
+          <div class="p-4 shadow rounded" style="background-color: white; border-left: 5px solid #6C5CE7;">
+            
+            <!-- Course Image -->
+            <div style="height: 170px; width: 100%; overflow: hidden;" class="mb-3 rounded">
+              {% if course.image %}
+                <img src="{{ course.image.url }}" alt="{{ course.title }}"
+                     style="height: 100%; width: 100%; object-fit: cover;">
+              {% else %}
+                <img src="{% static 'images/course-default.png' %}" alt="Default Course"
+                     style="height: 100%; width: 100%; object-fit: cover;">
+              {% endif %}
+            </div>
+
+            <h5 style="color: #343a40;">{{ course.title }}</h5>
+            <p class="text-muted">{{ course.description|truncatewords:15 }}</p>
+            <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary" style="border-color: #b65ce7; color: #b65ce7;">
+              View Course
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

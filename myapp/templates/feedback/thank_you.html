@@ -1,0 +1,69 @@
+{% extends 'base_student.html' %}
+
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background-color: #eee;
+    }
+
+    .thank-you-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      min-height: calc(100vh - 120px);
+    }
+
+    .thank-you-container {
+      background-color: #ffffff;
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.15);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      color: #2d2d2d;
+    }
+
+    .thank-you-container h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #6C5CE7;
+      font-weight: 600;
+    }
+
+    .thank-you-container i {
+      font-size: 2.5rem;
+      color: #6C5CE7;
+      margin-bottom: 1rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #6C5CE7;
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .home-link:hover {
+      color: #4B42D4;
+      text-decoration: underline;
+    }
+  </style>
+
+  <div class="thank-you-wrapper">
+    <div class="thank-you-container">
+      <i class="fas fa-check-circle"></i>
+      <h2>Thank you for your feedback!</h2>
+      <a href="{% url 'student_homepage' %}" class="home-link">Back to Home</a>
+    </div>
+  </div>
+{% endblock %}

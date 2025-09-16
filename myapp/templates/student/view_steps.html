@@ -1,0 +1,37 @@
+{% extends 'base_student.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-white">{{ unit.title }}</h2>
+
+  {% if steps %}
+    {% for step in steps %}
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ step.step_type|title }}</h5>
+          <p class="card-text" style="white-space: pre-wrap;">{{ step.content }}</p>
+
+          {% if step.options %}
+            <div class="mt-3">
+              <strong>Options:</strong>
+              <ul class="list-group mt-2">
+                {% for opt in step.options %}
+                  <li class="list-group-item">{{ opt }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if step.hint %}
+            <div class="mt-3 text-muted">
+              <i class="fas fa-lightbulb"></i> <em>Hint:</em> {{ step.hint }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">No steps have been added yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

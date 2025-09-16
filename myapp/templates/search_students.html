@@ -1,0 +1,25 @@
+{% extends "base_admin.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>🔍 Search Student Users</h2>
+  <form method="get" class="mb-3">
+    <input type="text" name="q" class="form-control" placeholder="Search by username or email" value="{{ query }}">
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+  </form>
+
+  {% if query %}
+    <h5>Results for "{{ query }}":</h5>
+    {% if results %}
+      <ul class="list-group mt-3">
+        {% for student in results %}
+          <li class="list-group-item">
+            👤 {{ student.username }} – 📧 {{ student.email }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">No matching students found.</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

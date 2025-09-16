@@ -1,0 +1,127 @@
+{% extends "base_instructor.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Add Step{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .main-container {
+    max-width: 600px;
+    margin: 60px auto;
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 35px 40px;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.3);
+    border: 1px solid #eee;
+  }
+
+  .main-container h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #6C5CE7;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .alert {
+    background-color: #f4f0ff;
+    border: 1px solid #6C5CE7;
+    color: #6C5CE7;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 25px;
+  }
+
+  form label {
+    color: #333;
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  form input,
+  form select,
+  form textarea {
+    width: 100%;
+    background-color: #fff !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 10px !important;
+    padding: 5px 5px !important;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  form textarea {
+    height: 70px !important;
+    resize: vertical;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .btn-success {
+    background-color: #6C5CE7;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #6C5CE7;
+    color: #6C5CE7;
+  }
+
+  .btn i {
+    margin-right: 6px;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<div class="main-container">
+  <h2>Add Step to <strong>{{ unit.title }}</strong></h2>
+
+  <div class="alert text-center">
+    This unit currently has <strong>{{ unit.steps.count }}</strong> question{{ unit.steps.count|pluralize }}.
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="course_id" value="{{ course_id }}">
+    {{ form.as_p }}
+
+    <div class="mt-4 text-end">
+      <button type="submit" class="btn btn-success">
+        <i class="fas fa-plus-circle"></i> Add Step
+      </button>
+      <a href="{% url 'view_units' %}" class="btn btn-secondary ms-2">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </form>
+
+  {# ✅ Only show this link if course_id is an actual number #}
+  {% if course_id %}
+    <div class="text-end mt-4">
+      <a href="{% url 'add_lesson_to_course' course_id %}" class="btn btn-outline-light">
+        ← Back to Add Lesson
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base_student.html' %}
+{% block content %}
+<style>
+  .page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    min-height: calc(100vh - 56px);
+    background-color: #f9f9f9;
+  }
+  
+
+
+  .feedback-container {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    border: 1px solid #eee;
+  }
+
+  .feedback-container h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+  }
+
+  .feedback-container img {
+    width: 80px;
+    margin-bottom: 20px;
+  }
+
+  .feedback-container label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .feedback-container input,
+  .feedback-container textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    font-size: 14px;
+    transition: border 0.2s ease;
+  }
+
+  .feedback-container input:focus,
+  .feedback-container textarea:focus {
+    border-color: #6C5CE7;
+    outline: none;
+    box-shadow: 0 0 0 0.15rem rgba(108, 92, 231, 0.2);
+  }
+
+  .feedback-container button {
+    background-color: #6C5CE7;
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+  }
+
+  .feedback-container button:hover {
+    background-color: #A29BFE;
+  }
+</style>
+
+<div class="page-wrapper">
+  <div class="feedback-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/3158/3158986.png" alt="Feedback Icon">
+    <h2>Submit Your Feedback</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      <label for="{{ form.content.id_for_label }}">{{ form.content.label }}</label>
+      {{ form.content }}
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

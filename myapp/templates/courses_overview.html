@@ -1,0 +1,49 @@
+{% extends 'base_instructor.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+  <h2 class="text-center mb-4 text-white">Explore Available Courses</h2>
+
+  <div class="row justify-content-center row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    {% for course in courses %}
+      <div class="col">
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden" style="background-color: #ffffff; max-width: 300px; margin: auto;">
+
+          <!-- 📸 Image fits exactly in the frame -->
+          <div style="height: 170px; width: 100%; overflow: hidden;">
+            {% if course.image %}
+              <img src="{{ course.image.url }}"
+                   alt="{{ course.title }}"
+                   style="height: 100%; width: 100%; object-fit: cover;">
+            {% else %}
+              <img src="{% static 'images/course-default.png' %}"
+                   alt="Course Thumbnail"
+                   style="height: 100%; width: 100%; object-fit: cover;">
+            {% endif %}
+          </div>
+
+          <div class="card-body px-3 pt-3 pb-2">
+            <h6 class="card-title fw-bold mb-2">{{ course.title }}</h6>
+            <p class="card-text text-muted small mb-1"><strong>Type:</strong> {{ course.course_type }}</p>
+            <p class="card-text text-muted small mb-1"><strong>Estimated:</strong> {{ course.estimated_time }}</p>
+            <p class="card-text small">{{ course.description|truncatechars:90 }}</p>
+          </div>
+
+          <div class="card-footer bg-transparent border-0 px-3 pb-3">
+            <a href="{% url 'course_detail' course.id %}" class="btn btn-primary w-100 btn-sm">View Course</a>
+          </div>
+
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center text-white bg-dark border border-light">
+          No courses have been added yet.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

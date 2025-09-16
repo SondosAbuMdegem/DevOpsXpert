@@ -1,0 +1,183 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - DevOpsXpert</title>
+
+  <!-- CSS files -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="HomeStyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'student_homepage' %}">DevOpsXpert - Student</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'student_homepage' %}">Home</a>
+        </li>
+
+        <!-- CourseWare / Quizzes -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'quiz-list' %}">CourseWare</a>
+        </li>
+
+        <!-- Submit Feedback -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'submit_feedback' %}">Submit Feedback</a>
+        </li>
+
+        <!-- Courses Overview -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'student_courses' %}">Learning Materials</a>
+        </li>
+
+       
+        <!-- About Us (scrolls to section) -->
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About Us</a>
+        </li>
+
+        <!-- Self Progress (scrolls to section) -->
+        <li class="nav-item">
+          <a class="nav-link" href="learning/progress.html">Self Progress Learning</a>
+        </li>
+
+        <!-- Logout -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle btn btn-outline-dark mx-2" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-sign-in-alt me-1"></i> Logout
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+            <li>
+              <a class="dropdown-item" href="{% url 'student_logout' %}">
+                <i class="fas fa-sign-out-alt me-2 text-danger"></i> Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- End Header -->
+
+  <!-- Hero Section -->
+ <section class="hero-section text-white d-flex align-items-center"
+         style="
+           position: relative;
+           background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                       url('{% static 'images/backg2.jpg' %}') no-repeat center center;
+           background-size: cover;
+           height: 100vh;
+           width: 100vw;
+           margin: 0;
+           padding: 0;
+           overflow: hidden;">
+
+  <div class="container text-start ps-5">
+    <h1 class="display-4 fw-bold">Welcome, {{ user.first_name }}</h1>
+    <p class="lead mt-3 mb-4">Ready to level up your skills? Explore hands-on courses and start learning today.</p>
+  </div>
+</section>
+
+<!-- Courses Section -->
+<section class="courses py-5 bg-light text-center" id="courses">
+  <div class="container">
+    <h2 class="mb-4">Ready to Learn?</h2>
+    <p class="lead mb-4">Start your learning journey with top-notch courses in DevOps and cloud development.</p>
+    <a href="{% url 'student_courses' %}" class="btn btn-primary btn-lg">Start Learning</a>
+  </div>
+</section>
+
+  <!-- About Section -->
+  <section class="about py-5" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="https://media.istockphoto.com/id/1635289715/photo/devops-concept-it-operations-high-software-quality-and-software-development-programming-web.jpg?s=2048x2048&w=is&k=20&c=iEe4RoLl-UAFIa6cJ3bUaNoEQqlFsfJo-iJc7-KZ62w=" alt="About Image" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-md-6">
+          <h2 class="mb-3"> Discover DevOpsXpert – The Future of DevOps Learning</h2>
+          <p><strong>DevOpsXpert</strong> is more than just an educational platform — it’s your gateway to mastering fast, smart, and reliable software delivery using powerful <strong>Azure DevOps</strong> tools.</p>
+          <h3 class="mt-4">What We Offer</h3>
+          <ul>
+            <li>Hands-on, interactive courses and guided labs</li>
+            <li>Updated content reflecting latest trends</li>
+            <li>Real-world scenarios to bridge the gap between theory and practice</li>
+          </ul>
+          <h3 class="mt-4">Our Mission</h3>
+          <p>To empower developers and IT professionals by providing them with tools and knowledge to master the DevOps lifecycle.</p>
+          <h3 class="mt-4">Why Choose DevOpsXpert?</h3>
+          <ul>
+            <li>Real-world application of Azure DevOps tools</li>
+            <li>Comprehensive DevOps coverage</li>
+            <li>Flexible, self-paced learning</li>
+            <li>Access to a growing community</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-light text-dark py-4">
+    <div class="container text-center">
+      <p class="mb-2">&copy; 2025 Azure DevOps Learn. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="text-dark me-3"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-dark me-3"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const links = document.querySelectorAll('.navbar-nav .nav-link');
+
+    links.forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+
+        // Only handle smooth scrolling for in-page # links
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          const targetId = href.substring(1);
+
+          if (targetId === "") {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - document.querySelector('.navbar').offsetHeight,
+                behavior: 'smooth'
+              });
+            }
+          }
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends 'base_instructor.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow p-4">
+
+    <h4>Theory Content</h4>
+    <div style="white-space: pre-wrap;">
+      {{ lesson.theory_content|safe }}
+    </div>
+  {% if lesson.learning_unit %}
+      <h5>Interactive Content</h5>
+  <a href="{% url 'view_steps' unit_id=lesson.learning_unit.id %}">
+    {{ lesson.learning_unit.title }}
+  </a>
+{% else %}
+  <span class="text-muted">No interactive content</span>
+{% endif %}
+
+
+  </div>
+</div>
+{% endblock %}
